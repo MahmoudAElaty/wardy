@@ -68,14 +68,47 @@
     transition:transform .12s ease, filter .12s ease;
   }
   .btn:active{transform:translateY(1px);filter:brightness(.97)}
-  .meta{
-    margin:14px 0 0;
-    text-align:center;
-    font-size:15px;
-    color:var(--gold-soft);
-    min-height:24px;
+  .filerow{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:16px;
+    padding-top:16px;
+    border-top:1px solid rgba(217,180,90,.2);
   }
-  .meta .dot{opacity:.5;margin:0 8px}
+  .fileinfo{min-width:0}
+  .fname{
+    display:block;
+    font-size:16px;
+    font-weight:700;
+    color:var(--cream);
+    direction:ltr;
+    unicode-bidi:isolate;
+    text-align:right;
+    word-break:break-all;
+  }
+  .fmeta{
+    display:block;
+    font-size:14px;
+    color:var(--gold-soft);
+    margin-top:2px;
+  }
+  .btn-sm{
+    display:inline-block;
+    text-decoration:none;
+    background:linear-gradient(180deg,#e7c977,#cfa94f);
+    color:#08281f;
+    font-size:17px;
+    font-weight:800;
+    padding:11px 26px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 6px 16px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.55);
+    white-space:nowrap;
+  }
+  .btn-sm:active{transform:translateY(1px)}
   h2{
     font-size:19px;
     color:var(--gold);
@@ -129,6 +162,8 @@
     body{padding:20px 14px 32px}
     .card{padding:18px 16px;border-radius:16px}
     ol.steps li{font-size:15px}
+    .filerow{gap:10px}
+    .btn-sm{padding:10px 20px;font-size:16px}
   }
 </style>
 </head>
@@ -141,8 +176,15 @@
   </header>
 
   <section class="card">
-    <a class="btn" id="download" href="https://github.com/MahmoudAElaty/wardy/releases/latest">نزّل وردي</a>
-    <p class="meta" id="meta" aria-live="polite"></p>
+    <a class="btn" href="https://github.com/MahmoudAElaty/wardy/releases/latest">نزّل وردي</a>
+
+    <div class="filerow hidden" id="filerow">
+      <div class="fileinfo">
+        <span class="fname" id="fname"></span>
+        <span class="fmeta" id="fmeta"></span>
+      </div>
+      <a class="btn-sm" id="filesm" href="https://github.com/MahmoudAElaty/wardy/releases/latest">تحميل</a>
+    </div>
   </section>
 
   <section class="card">
@@ -167,30 +209,34 @@
 
 <script>
 (function () {
-  var meta = document.getElementById('meta');
+  var row = document.getElementById('filerow');
+  var nameEl = document.getElementById('fname');
+  var metaEl = document.getElementById('fmeta');
   var url = 'https://raw.githubusercontent.com/MahmoudAElaty/wardy/main/version.json';
+
   function mb(bytes) {
-    return (bytes / 1048576).toFixed(1).replace('.', '.') + ' ميجا';
+    return (bytes / 1000000).toFixed(1) + ' MB';
   }
+  function fileName(u) {
+    try {
+      var parts = new URL(u).pathname.split('/');
+      return decodeURIComponent(parts[parts.length - 1] || '');
+    } catch (e) { return ''; }
+  }
+
   fetch(url, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
     .then(function (v) {
-      var parts = [];
-      if (v && v.versionName) parts.push('الإصدار ' + v.versionName);
-      if (v && v.size) parts.push(mb(v.size));
-      if (!parts.length) { meta.className = 'meta hidden'; return; }
-      meta.innerHTML = '';
-      parts.forEach(function (p, i) {
-        if (i) {
-          var d = document.createElement('span');
-          d.className = 'dot';
-          d.textContent = '·';
-          meta.appendChild(d);
-        }
-        meta.appendChild(document.createTextNode(p));
-      });
+      var fname = fileName(v && (v.apk || v.url));
+      var bits = [];
+      if (v && v.versionName) bits.push('الإصدار ' + v.versionName);
+      if (v && v.size) bits.push(mb(v.size));
+      if (!fname && !bits.length) return;
+      nameEl.textContent = fname || 'ملف التطبيق';
+      metaEl.textContent = bits.join(' · ');
+      row.classList.remove('hidden');
     })
-    .catch(function () { meta.className = 'meta hidden'; });
+    .catch(function () { row.classList.add('hidden'); });
 })();
 </script>
 </body>
