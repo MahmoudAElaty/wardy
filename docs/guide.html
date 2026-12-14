@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وردي — دليل الاستخدام</title>
+<meta name="description" content="دليل استخدام تطبيق وردي: المصحف والتلاوة والأذكار والتسبيح والإعدادات.">
+<style>
+  :root{
+    --green-900:#06281f;
+    --green-800:#0a3a2c;
+    --green-700:#0e4b39;
+    --gold:#d9b45a;
+    --gold-soft:#e8cf94;
+    --cream:#f6f1e3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:radial-gradient(120% 90% at 50% 0%, var(--green-700) 0%, var(--green-800) 45%, var(--green-900) 100%);
+    background-attachment:fixed;
+    color:var(--cream);
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,"Geeza Pro",Arial,sans-serif;
+    line-height:1.85;
+    display:flex;
+    justify-content:center;
+    padding:24px 18px 44px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{width:100%;max-width:680px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .back{
+    color:var(--gold-soft);text-decoration:none;font-size:15px;
+    border:1px solid rgba(217,180,90,.35);border-radius:10px;padding:7px 14px;
+  }
+  .brand{color:var(--gold);font-weight:700;font-size:18px;letter-spacing:1px}
+  h1{
+    font-size:clamp(30px,9vw,40px);
+    color:var(--gold);
+    margin:6px 0 10px;
+    font-weight:700;
+    text-align:center;
+  }
+  .sub{text-align:center;color:var(--gold-soft);margin:0 0 22px;font-size:16px}
+  .toc{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    margin:0 0 26px;padding:0;list-style:none;
+  }
+  .toc a{
+    display:inline-block;text-decoration:none;
+    color:var(--cream);font-size:14px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(217,180,90,.3);
+    border-radius:999px;padding:6px 14px;
+  }
+  .toc a:active{background:rgba(217,180,90,.18)}
+  section{
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(217,180,90,.26);
+    border-radius:18px;
+    padding:20px 18px;
+    margin-bottom:16px;
+  }
+  section h2{
+    font-size:20px;color:var(--gold);margin:0 0 12px;font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+  section h2 .num{
+    width:30px;height:30px;flex:0 0 30px;border-radius:50%;
+    background:rgba(217,180,90,.14);border:1px solid rgba(217,180,90,.45);
+    color:var(--gold);font-size:15px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ul.points{margin:0;padding-inline-start:22px}
+  ul.points li{margin-bottom:10px;font-size:16px}
+  ul.points li:last-child{margin-bottom:0}
+  ul.points strong{color:var(--gold-soft);font-weight:700}
+  .tip{
+    margin:14px 0 0;
+    font-size:14.5px;
+    color:rgba(246,241,227,.72);
+    border-inline-start:3px solid rgba(217,180,90,.5);
+    padding-inline-start:12px;
+  }
+  figure.shot{margin:16px 0 0;text-align:center}
+  .ph{
+    width:100%;max-width:240px;
+    aspect-ratio:9 / 17;
+    margin:0 auto;
+    border:1px dashed rgba(217,180,90,.45);
+    border-radius:16px;
+    background:rgba(255,255,255,.03);
+    color:rgba(246,241,227,.5);
+    font-size:13.5px;
+    display:flex;align-items:center;justify-content:center;
+    padding:14px;
+    text-align:center;
+  }
+  figure.shot img{
+    width:100%;max-width:240px;border-radius:16px;display:block;margin:0 auto;
+    border:1px solid rgba(217,180,90,.3);
+  }
+  figcaption{font-size:13px;color:rgba(246,241,227,.55);margin-top:8px}
+  .note{text-align:center;font-size:14px;color:rgba(246,241,227,.62);margin:6px 0 0}
+  footer{text-align:center;margin-top:24px;font-size:13px;color:rgba(246,241,227,.45)}
+  footer a{color:rgba(246,241,227,.6);text-decoration:none}
+  @media (max-width:420px){
+    body{padding:18px 14px 34px}
+    section{padding:18px 15px;border-radius:16px}
+    ul.points li{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">← التحميل</a>
+    <span class="brand">وردي</span>
+  </div>
+
+  <h1>دليل الاستخدام</h1>
+  <p class="sub">كل قسم في التطبيق، وكل زرار، ووظيفته في سطرين.</p>
+
+  <ul class="toc">
+    <li><a href="#home">الرئيسية</a></li>
+    <li><a href="#mushaf">المصحف والتقليب</a></li>
+    <li><a href="#index">فهرس السور</a></li>
+    <li><a href="#search">البحث</a></li>
+    <li><a href="#marks">العلامات</a></li>
+    <li><a href="#tilawa">التلاوة</a></li>
+    <li><a href="#athkar">الأذكار</a></li>
+    <li><a href="#tasbih">التسبيح</a></li>
+    <li><a href="#settings">الإعدادات</a></li>
+    <li><a href="#update">كارت التحديثات</a></li>
+  </ul>
+
+  <section id="home">
+    <h2><span class="num">١</span> الشاشة الرئيسية</h2>
+    <ul class="points">
+      <li><strong>كارت اليوم</strong> في أول الشاشة: التاريخ الهجري والميلادي، والوقت الباقي للصلاة الجاية، ونسبة الورد اللي خلصته النهاردة.</li>
+      <li><strong>الشريط اللي تحت</strong> هو التنقل الأساسي: الرئيسية، المصحف، الأذكار، التسبيح، الإعدادات. أي قسم بتفتحه من هنا.</li>
+      <li><strong>بطاقات اليوم</strong> (حديث، دعاء، آية، اسم من أسماء الله، سنة): دوس على البطاقة تقرأها كاملة.</li>
+    </ul>
+    <figure class="shot">
+      <div class="ph">صورة الشاشة الرئيسية</div>
+      <figcaption>الشاشة الرئيسية</figcaption>
+    </figure>
+  </section>
+
+  <section id="mushaf">
+    <h2><span class="num">٢</span> المصحف والتقليب</h2>
+    <ul class="points">
+      <li>من تبويب المصحف بيفتح على آخر صفحة كنت واقف عندها، فمش بتبدأ من الأول كل مرة.</li>
+      <li><strong>التقليب:</strong> اسحب بإصبعك لليسار للصفحة اللي بعدها، ولليمين لللي فاتت — زي المصحف الورقي بالظبط.</li>
+      <li>المصحف بترقيم صفحات المدينة (٦٠٤ صفحة)، وزخارف الطبعة في أول كل سورة.</li>
+      <li>أيقونة الفهرس فوق بتفتح قائمة السور، وأيقونة العلامة بتحفظ الصفحة اللي انت فيها.</li>
+    </ul>
+    <p class="tip">نصيحة: اقفل النت عادي، المصحف كله شغال أوفلاين.</p>
+    <figure class="shot">
+      <div class="ph">صورة صفحة المصحف</div>
+      <figcaption>صفحة المصحف</figcaption>
+    </figure>
+  </section>
+
+  <section id="index">
+    <h2><span class="num">٣</span> فهرس السور</h2>
+    <ul class="points">
+      <li>من المصحف، دوس أيقونة الفهرس فوق: بتظهر كل السور بأسمائها وأرقام صفحاتها.</li>
+      <li>دوس على أي سورة، المصحف يفتح على أول صفحة فيها.</li>
+    </ul>
+    <figure class="shot">
+      <div class="ph">صورة فهرس السور</div>
+      <figcaption>فهرس السور</figcaption>
+    </figure>
+  </section>
+
+  <section id="search">
+    <h2><span class="num">٤</span> البحث</h2>
+    <ul class="points">
+      <li>دوس أيقونة البحث واكتب كلمة أو جزء من آية.</li>
+      <li>النتايج بتوريك السورة ورقم الآية، ودوس على أي نتيجة تفتح الصفحة عندها.</li>
+    </ul>
+    <figure class="shot">
+      <div class="ph">صورة البحث</div>
+      <figcaption>البحث في المصحف</figcaption>
+    </figure>
+  </section>
+
+  <section id="marks">
+    <h2><span class="num">٥</span> العلامات</h2>
+    <ul class="points">
+      <li>وانت واقف على أي صفحة، دوس أيقونة العلامة تحفظها.</li>
+      <li>كل العلامات بتتجمّع في قائمة واحدة، ودوس على أي واحدة ترجعك للصفحة على طول.</li>
+      <li>دوس العلامة تاني وهي محفوظة عشان تشيلها.</li>
+    </ul>
+    <figure class="shot">
+      <div class="ph">صورة العلامات</div>
+      <figcaption>العلامات</figcaption>
+    </figure>
+  </section>
+
+  <section id="tilawa">
+    <h2><span class="num">٦</span> التلاوة</h2>
+    <ul class="points">
+      <li><strong>الدوس على آية:</strong> دوس على أي آية وهي هتتلا لوحدها، وبعدها الآية اللي بعدها تكمّل تلقائيًا.</li>
+      <li><strong>شريط التشغيل</strong> اللي بيظهر تحت: وقف وكمل، والآية السابقة والتالية.</li>
+      <li><strong>الكتم</strong> من نفس الشريط، والتلاوة بتكمل من مكانها.</li>
+      <li><strong>اختيار القارئ</strong> من أيقونة القارئ في شريط التلاوة.</li>
+      <li><strong>التشغيل في الخلفية:</strong> لو خرجت من التطبيق أو قفلت الشاشة، التلاوة بتكمل، وبيظهر إشعار فيه أزرار التحكم (وقف/كمل، والآية اللي بعدها).</li>
+    </ul>
+    <p class="tip">الصوت بيشتغل من غير إنترنت للسور المتاحة في التطبيق.</p>
+    <figure class="shot">
+      <div class="ph">صورة شاشة التلاوة</div>
+      <figcaption>شاشة التلاوة</figcaption>
+    </figure>
+  </section>
+
+  <section id="athkar">
+    <h2><span class="num">٧</span> الأذكار</h2>
+    <ul class="points">
+      <li>أذكار الصباح وأذكار المساء، كل ذكر مكتوب بالتشكيل ومعه مصدره.</li>
+      <li>دوس على الذكر أو على زرار العدّ عشان تحسبه.</li>
+      <li>العدّاد بيوريك خلصت كام من كل ذكر.</li>
+    </ul>
+    <figure class="shot">
+      <div class="ph">صورة الأذكار</div>
+      <figcaption>الأذكار</figcaption>
+    </figure>
+  </section>
+
+  <section id="tasbih">
+    <h2><span class="num">٨</span> التسبيح</h2>
+    <ul class="points">
+      <li>عدّاد كبير في نص الشاشة: دوس في أي مكان في الشاشة يزيد واحد.</li>
+      <li>أهداف جاهزة: ٣٣ و١٠٠ و١٠٠٠، تختار الهدف اللي انت عايزه.</li>
+      <li>زرار التصفير بيرجّع العدّاد من الأول.</li>
+    </ul>
+    <figure class="shot">
+      <div class="ph">صورة التسبيح</div>
+      <figcaption>التسبيح</figcaption>
+    </figure>
+  </section>
+
+  <section id="settings">
+    <h2><span class="num">٩</span> الإعدادات</h2>
+    <ul class="points">
+      <li><strong>التذكيرات:</strong> تذكير للعمل وتذكير للبيت، كل واحد بتحدد يومه ووقته، ويتكرر يومي أو أسبوعي أو مرة واحدة في تاريخ معين.</li>
+      <li>التاريخ والوقت بيتظبطوا بالعربي (تقويم ووقت عربي).</li>
+      <li>عشان التذكير يوصل، لازم تسمح للتطبيق بالإشعارات، وتستثنيه من توفير البطارية من إعدادات الموبايل.</li>
+    </ul>
+    <p class="tip">لو التذكير مش بييجي في ميعاده، راجع استثناء البطارية الأول — ده أكتر سبب شائع.</p>
+    <figure class="shot">
+      <div class="ph">صورة الإعدادات</div>
+      <figcaption>الإعدادات</figcaption>
+    </figure>
+  </section>
+
+  <section id="update">
+    <h2><span class="num">١٠</span> كارت التحديثات</h2>
+    <ul class="points">
+      <li>لما ينزل إصدار جديد، بيظهر كارت في الرئيسية بيقول فيه تحديث جديد ورقم الإصدار.</li>
+      <li>دوس على الكارت، هيفتحلك صفحة التحميل، نزّل الإصدار الجديد وثبّته فوق القديم.</li>
+      <li>بياناتك (آخر موضع، العلامات، الورد) بتفضل زي ما هي بعد التحديث.</li>
+    </ul>
+    <figure class="shot">
+      <div class="ph">صورة كارت التحديثات</div>
+      <figcaption>كارت التحديثات</figcaption>
+    </figure>
+  </section>
+
+  <p class="note">لو حاجة مش واضحة أو فيها مشكلة، ابعتلي وأنا أظبطها.</p>
+
+  <footer>
+    <a href="index.html">صفحة التحميل</a> · <a href="https://github.com/MahmoudAElaty/wardy">المستودع على GitHub</a>
+  </footer>
+</main>
+</body>
+</html>
