@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وردي — تحميل التطبيق</title>
+<meta name="description" content="وردي: مصحف المدينة كامل يعمل بدون إنترنت، مع أذكار وتسبيح. حمّل التطبيق لأندرويد.">
+<style>
+  :root{
+    --green-900:#06281f;
+    --green-800:#0a3a2c;
+    --green-700:#0e4b39;
+    --gold:#d9b45a;
+    --gold-soft:#e8cf94;
+    --cream:#f6f1e3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:radial-gradient(120% 90% at 50% 0%, var(--green-700) 0%, var(--green-800) 45%, var(--green-900) 100%);
+    color:var(--cream);
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,"Geeza Pro",Arial,sans-serif;
+    line-height:1.75;
+    display:flex;
+    justify-content:center;
+    padding:28px 18px 40px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{width:100%;max-width:620px}
+  header{text-align:center;margin:8px 0 26px}
+  h1{
+    font-size:clamp(44px,13vw,64px);
+    margin:0 0 6px;
+    color:var(--gold);
+    letter-spacing:2px;
+    font-weight:700;
+  }
+  .rule{
+    width:120px;height:1px;margin:0 auto 16px;
+    background:linear-gradient(to left,transparent,var(--gold),transparent);
+    position:relative;
+  }
+  .rule::after{
+    content:"";position:absolute;top:-3px;right:50%;transform:translateX(50%) rotate(45deg);
+    width:7px;height:7px;background:var(--gold);
+  }
+  .lead{margin:0;color:var(--gold-soft);font-size:17px}
+  .card{
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(217,180,90,.28);
+    border-radius:20px;
+    padding:22px 20px;
+    margin-bottom:18px;
+  }
+  .btn{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:linear-gradient(180deg,#e7c977,#cfa94f);
+    color:#08281f;
+    font-size:clamp(22px,6.4vw,27px);
+    font-weight:800;
+    padding:20px 16px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 10px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:translateY(1px);filter:brightness(.97)}
+  .meta{
+    margin:14px 0 0;
+    text-align:center;
+    font-size:15px;
+    color:var(--gold-soft);
+    min-height:24px;
+  }
+  .meta .dot{opacity:.5;margin:0 8px}
+  h2{
+    font-size:19px;
+    color:var(--gold);
+    margin:0 0 14px;
+    font-weight:700;
+  }
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.steps li{
+    counter-increment:s;
+    position:relative;
+    padding-inline-start:46px;
+    margin-bottom:14px;
+    font-size:16px;
+  }
+  ol.steps li:last-child{margin-bottom:0}
+  ol.steps li::before{
+    content:counter(s);
+    position:absolute;
+    inset-inline-start:0;
+    top:2px;
+    width:30px;height:30px;
+    border-radius:50%;
+    background:rgba(217,180,90,.14);
+    border:1px solid rgba(217,180,90,.45);
+    color:var(--gold);
+    font-size:15px;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hint{
+    display:block;
+    margin-top:4px;
+    font-size:14px;
+    color:rgba(246,241,227,.62);
+  }
+  .note{
+    text-align:center;
+    font-size:14px;
+    color:rgba(246,241,227,.62);
+    margin:4px 0 0;
+  }
+  footer{
+    text-align:center;
+    margin-top:22px;
+    font-size:13px;
+    color:rgba(246,241,227,.45);
+  }
+  footer a{color:rgba(246,241,227,.6)}
+  .hidden{display:none}
+  @media (max-width:420px){
+    body{padding:20px 14px 32px}
+    .card{padding:18px 16px;border-radius:16px}
+    ol.steps li{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>وردي</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead">مصحف المدينة كامل ٦٠٤ صفحة، بتقليب باللمس وزخارف الطبعة.<br>مع أذكار الصباح والمساء والتسبيح، وكله يشتغل بدون إنترنت.</p>
+  </header>
+
+  <section class="card">
+    <a class="btn" id="download" href="https://github.com/MahmoudAElaty/wardy/releases/latest">نزّل وردي</a>
+    <p class="meta" id="meta" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>طريقة التثبيت</h2>
+    <ol class="steps">
+      <li>نزّل ملف التطبيق من الزرار اللي فوق.
+        <span class="hint">لو المتصفح سأل، اختار «تنزيل» أو «Download anyway».</span>
+      </li>
+      <li>افتح الملف، ولو ظهر تحذير إن التثبيت من مصدر غير معروف، اسمح به.
+        <span class="hint">الإعداد ده مرة واحدة بس: الإعدادات ← التطبيقات ← السماح من هذا المصدر.</span>
+      </li>
+      <li>دوس «تثبيت» وافتح وردي.</li>
+    </ol>
+  </section>
+
+  <p class="note">التحديثات بتيجي جوه البرنامج نفسه.</p>
+
+  <footer>
+    <a href="https://github.com/MahmoudAElaty/wardy">المستودع على GitHub</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var meta = document.getElementById('meta');
+  var url = 'https://raw.githubusercontent.com/MahmoudAElaty/wardy/main/version.json';
+  function mb(bytes) {
+    return (bytes / 1048576).toFixed(1).replace('.', '.') + ' ميجا';
+  }
+  fetch(url, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (v) {
+      var parts = [];
+      if (v && v.versionName) parts.push('الإصدار ' + v.versionName);
+      if (v && v.size) parts.push(mb(v.size));
+      if (!parts.length) { meta.className = 'meta hidden'; return; }
+      meta.innerHTML = '';
+      parts.forEach(function (p, i) {
+        if (i) {
+          var d = document.createElement('span');
+          d.className = 'dot';
+          d.textContent = '·';
+          meta.appendChild(d);
+        }
+        meta.appendChild(document.createTextNode(p));
+      });
+    })
+    .catch(function () { meta.className = 'meta hidden'; });
+})();
+</script>
+</body>
+</html>
