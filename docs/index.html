@@ -95,6 +95,7 @@
     color:var(--gold-soft);
     margin-top:2px;
   }
+  .fmeta .dot{opacity:.55;margin:0 6px}
   .btn-sm{
     display:inline-block;
     text-decoration:none;
@@ -250,12 +251,27 @@
     .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
     .then(function (v) {
       var fname = fileName(v && (v.apk || v.url));
-      var bits = [];
-      if (v && v.versionName) bits.push('الإصدار ' + v.versionName);
-      if (v && v.size) bits.push(mb(v.size));
-      if (!fname && !bits.length) return;
+      var hasVer = !!(v && v.versionName);
+      var hasSize = !!(v && v.size);
+      if (!fname && !hasVer && !hasSize) return;
       nameEl.textContent = fname || 'ملف التطبيق';
-      metaEl.textContent = bits.join(' · ');
+      metaEl.textContent = '';
+      var parts = [];
+      if (hasVer) parts.push(document.createTextNode('الإصدار ' + v.versionName));
+      if (hasSize) {
+        var b = document.createElement('bdi');
+        b.textContent = mb(v.size);
+        parts.push(b);
+      }
+      parts.forEach(function (p, i) {
+        if (i) {
+          var d = document.createElement('span');
+          d.className = 'dot';
+          d.textContent = '·';
+          metaEl.appendChild(d);
+        }
+        metaEl.appendChild(p);
+      });
       row.classList.remove('hidden');
     })
     .catch(function () { row.classList.add('hidden'); });
