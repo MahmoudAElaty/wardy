@@ -157,6 +157,22 @@
     color:rgba(246,241,227,.45);
   }
   footer a{color:rgba(246,241,227,.6)}
+  .guidelink{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(217,180,90,.3);
+    border-radius:16px;
+    padding:14px 18px;
+    margin:0 0 16px;
+    color:var(--cream);
+  }
+  .gl-main{font-weight:700;color:var(--gold);font-size:17px;white-space:nowrap}
+  .gl-sub{font-size:13.5px;color:rgba(246,241,227,.6);flex:1}
+  .gl-arrow{color:var(--gold);font-size:18px}
+  .guidelink:active{background:rgba(217,180,90,.14)}
   .hidden{display:none}
   @media (max-width:420px){
     body{padding:20px 14px 32px}
@@ -199,6 +215,12 @@
       <li>دوس «تثبيت» وافتح وردي.</li>
     </ol>
   </section>
+
+  <a class="guidelink" href="guide.html">
+    <span class="gl-main">دليل الاستخدام</span>
+    <span class="gl-sub">شرح كل قسم وكل زرار في التطبيق</span>
+    <span class="gl-arrow" aria-hidden="true">←</span>
+  </a>
 
   <p class="note">التحديثات بتيجي جوه البرنامج نفسه.</p>
 
