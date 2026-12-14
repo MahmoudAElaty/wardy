@@ -1,8 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "2.2",
-  "url": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.2/wardy-2.2.apk",
-  "apk": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.2/wardy-2.2.apk",
-  "size": 50624670,
-  "notes": "زخارف المصحف الجديدة + إطار وردي/أخضر ١٤٣٩ + فحص التحديثات."
+  "versionCode": 14,
+  "versionName": "2.3",
+  "url": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.3/wardy-2.3.apk",
+  "apk": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.3/wardy-2.3.apk",
+  "size": 50641054,
+  "notes": "تلاوة آية بآية بالدوس على الآية + تشغيل في الخلفية بإشعار تحكم + كتم + اختيار القارئ."
 }
