@@ -96,6 +96,7 @@
     margin-top:2px;
   }
   .fmeta .dot{opacity:.55;margin:0 6px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
   .btn-sm{
     display:inline-block;
     text-decoration:none;
@@ -259,7 +260,8 @@
       var parts = [];
       if (hasVer) parts.push(document.createTextNode('الإصدار ' + v.versionName));
       if (hasSize) {
-        var b = document.createElement('bdi');
+        var b = document.createElement('span');
+        b.className = 'ltr';
         b.textContent = mb(v.size);
         parts.push(b);
       }
