@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وردي — إزاي تنزّل أحدث نسخة (شرح جيت هب في دقيقة)</title>
+<meta name="description" content="خطوات تنزيل أحدث نسخة من تطبيق وردي بالعربي، وإزاي توصل للملف من جيت هب لو احتجت، من غير ما تتوه في واجهة إنجليزي.">
+<style>
+  :root{
+    --green-900:#06281f;
+    --green-800:#0a3a2c;
+    --green-700:#0e4b39;
+    --gold:#d9b45a;
+    --gold-soft:#e8cf94;
+    --cream:#f6f1e3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:radial-gradient(120% 90% at 50% 0%, var(--green-700) 0%, var(--green-800) 45%, var(--green-900) 100%);
+    background-attachment:fixed;
+    color:var(--cream);
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,"Geeza Pro",Arial,sans-serif;
+    line-height:1.85;
+    display:flex;
+    justify-content:center;
+    padding:24px 18px 44px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{width:100%;max-width:680px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .back{
+    color:var(--gold-soft);text-decoration:none;font-size:15px;
+    border:1px solid rgba(217,180,90,.35);border-radius:10px;padding:7px 14px;
+  }
+  .brand{color:var(--gold);font-weight:700;font-size:18px;letter-spacing:1px}
+  h1{
+    font-size:clamp(30px,9vw,40px);
+    color:var(--gold);
+    margin:6px 0 10px;
+    font-weight:700;
+    text-align:center;
+  }
+  .sub{text-align:center;color:var(--gold-soft);margin:0 0 22px;font-size:16px}
+  .toc{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    margin:0 0 26px;padding:0;list-style:none;
+  }
+  .toc a{
+    display:inline-block;text-decoration:none;
+    color:var(--cream);font-size:14px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(217,180,90,.3);
+    border-radius:999px;padding:6px 14px;
+  }
+  .toc a:active{background:rgba(217,180,90,.18)}
+  section{
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(217,180,90,.26);
+    border-radius:18px;
+    padding:20px 18px;
+    margin-bottom:16px;
+  }
+  section h2{
+    font-size:20px;color:var(--gold);margin:0 0 12px;font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+  section h2 .num{
+    width:30px;height:30px;flex:0 0 30px;border-radius:50%;
+    background:rgba(217,180,90,.14);border:1px solid rgba(217,180,90,.45);
+    color:var(--gold);font-size:15px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ul.points{margin:0;padding-inline-start:22px}
+  ul.points li{margin-bottom:10px;font-size:16px}
+  ul.points li:last-child{margin-bottom:0}
+  ul.points strong{color:var(--gold-soft);font-weight:700}
+  .tip{
+    margin:14px 0 0;
+    font-size:14.5px;
+    color:rgba(246,241,227,.72);
+    border-inline-start:3px solid rgba(217,180,90,.5);
+    padding-inline-start:12px;
+  }
+  figure.shot{margin:16px 0 0;text-align:center}
+  figure.shot img{
+    width:100%;max-width:250px;border-radius:16px;display:block;margin:0 auto;
+    border:1px solid rgba(217,180,90,.3);
+    box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  figcaption{font-size:13px;color:rgba(246,241,227,.55);margin-top:8px}
+  figcaption.example{color:rgba(246,241,227,.7)}
+  .note{text-align:center;font-size:14px;color:rgba(246,241,227,.62);margin:6px 0 0}
+  footer{text-align:center;margin-top:24px;font-size:13px;color:rgba(246,241,227,.45)}
+  footer a{color:rgba(246,241,227,.6);text-decoration:none}
+  @media (max-width:420px){
+    body{padding:18px 14px 34px}
+    section{padding:18px 15px;border-radius:16px}
+    ul.points li{font-size:15px}
+  }
+  a.inline{color:var(--gold-soft);text-decoration:none;border-bottom:1px dotted rgba(217,180,90,.5)}
+  figure.annot{position:relative;display:block;max-width:250px;margin:16px auto 0}
+  figure.annot img{
+    width:100%;display:block;border-radius:16px;
+    border:1px solid rgba(217,180,90,.3);
+    box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  .ring{
+    position:absolute;left:5%;right:5%;top:57.5%;height:22%;
+    border:2.5px solid #ffd76a;border-radius:16px;
+    box-shadow:0 0 0 3px rgba(0,0,0,.28), 0 0 18px rgba(255,215,106,.5);
+    pointer-events:none;
+  }
+  .badge{
+    position:absolute;top:calc(57.5% - 14px);right:1%;
+    width:28px;height:28px;border-radius:50%;
+    background:#ffd76a;color:#06281f;font-weight:700;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  .mock{
+    max-width:250px;margin:16px auto 0;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(217,180,90,.35);
+    border-radius:16px;overflow:hidden;
+  }
+  .mock-title{
+    font-size:13px;color:var(--gold-soft);text-align:center;
+    padding:8px 10px;border-bottom:1px solid rgba(217,180,90,.25);
+    background:rgba(217,180,90,.1);
+  }
+  .mock ul{list-style:none;margin:0;padding:8px 0}
+  .mock li{font-size:14px;padding:8px 14px;color:rgba(246,241,227,.85)}
+  .mock li.hl{
+    background:rgba(255,215,106,.18);color:#fff;font-weight:700;
+    border-block:1px solid rgba(255,215,106,.45);
+  }
+  .cta{
+    display:block;text-align:center;text-decoration:none;
+    margin:14px 0 0;padding:13px 16px;border-radius:14px;
+    background:linear-gradient(180deg,#e8cf94,#d9b45a);color:#06281f;
+    font-weight:700;font-size:17px;
+  }
+  .mono{
+    direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:13.5px;color:var(--gold-soft);word-break:break-all;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">→ رجوع للتحميل</a>
+    <span class="brand">وردي</span>
+  </div>
+
+  <h1>إزاي تنزّل أحدث نسخة من وردي</h1>
+  <p class="sub">شرح جيت هب في دقيقة، بالعربي، من غير ما تتوه.</p>
+
+  <section id="what">
+    <h2><span class="num">١</span> جيت هب إيه أصلاً؟</h2>
+    <ul class="points">
+      <li><strong>جيت هب</strong> موقع بيخزّن ملفات البرامج. ملف تطبيق وردي محفوظ عنده، وده كل اللي يهمك فيه.</li>
+      <li>واجهته <strong>إنجليزي</strong> وفيها كلام كتير ملوش لازمة ليك.</li>
+      <li>الخلاصة: <strong>مش لازم تتعامل معاه</strong> عشان تنزّل وردي أو تحدّثه.</li>
+    </ul>
+    <figure class="shot">
+      <img src="shots/gh-github.png" alt="صفحة وردي على موقع جيت هب بواجهة إنجليزية" loading="lazy">
+      <figcaption>ده شكل صفحة وردي على جيت هب. إنجليزي، ومحتاج تقرا منه حاجة.</figcaption>
+    </figure>
+  </section>
+
+  <section id="right-way">
+    <h2><span class="num">٢</span> الطريقة الصح: من صفحة وردي العربية</h2>
+    <ul class="points">
+      <li>افتح صفحة التحميل: <a class="inline" href="index.html">mahmoudaelaty.github.io/wardy</a>.</li>
+      <li>دوس الزرار الكبير <strong>«نزّل وردي»</strong>. ده كل اللي محتاجه.</li>
+      <li>تحت الزرار بيظهرلك <strong>اسم الملف وحجمه والإصدار</strong> (مثال: wardy-2.4.apk · الإصدار 2.4 · 50.6 MB)، فتتأكد بنفسك إنك بتنزّل أحدث نسخة.</li>
+    </ul>
+    <figure class="annot">
+      <img src="shots/gh-download.png" alt="صفحة وردي العربية مع تحديد زرار نزّل وردي" loading="lazy">
+      <span class="ring" aria-hidden="true"></span>
+      <span class="badge" aria-hidden="true">١</span>
+      <figcaption>الزرار الكبير هو المطلوب. دوس عليه وبس.</figcaption>
+    </figure>
+  </section>
+
+  <section id="install">
+    <h2><span class="num">٣</span> لو المتصفح سأل، وسماح التثبيت</h2>
+    <ul class="points">
+      <li>لو المتصفح سأل «تنزيل الملف؟»، اختار <strong>«تنزيل»</strong> أو <strong>«Download anyway»</strong>.</li>
+      <li>بعد ما ينزل، افتح الملف من إشعار التنزيل أو من مجلد <strong>Download</strong>.</li>
+      <li>لو ظهر تحذير إن التثبيت من <strong>مصدر غير معروف</strong>، اسمح به. الإعداد ده مرة واحدة بس: الإعدادات ← التطبيقات ← السماح من هذا المصدر.</li>
+      <li>دوس <strong>«تثبيت»</strong> وافتح وردي.</li>
+    </ul>
+    <figure class="shot">
+      <img src="shots/gh-install.png" alt="قسم طريقة التثبيت في صفحة وردي" loading="lazy">
+      <figcaption>نفس الخطوات مكتوبة في صفحة التحميل تحت الزرار.</figcaption>
+    </figure>
+  </section>
+
+  <section id="homescreen">
+    <h2><span class="num">٤</span> خلّي الصفحة على شاشة الموبايل</h2>
+    <ul class="points">
+      <li>وانت على صفحة وردي في <strong>كروم</strong>، دوس قائمة النقط التلاتة <strong>⋮</strong> فوق على اليمين.</li>
+      <li>اختار <strong>«إضافة إلى الشاشة الرئيسية»</strong> (Add to Home screen)، وبعدين «إضافة».</li>
+      <li>هتلاقي أيقونة وردي على شاشة الموبايل، تفتح منها صفحة التحميل على طول.</li>
+    </ul>
+    <div class="mock" role="img" aria-label="توضيح لقائمة كروم وفيها بند إضافة إلى الشاشة الرئيسية">
+      <div class="mock-title">قائمة ⋮ في كروم (توضيح)</div>
+      <ul>
+        <li>نيو تاب</li>
+        <li>الإشارات</li>
+        <li>التاريخ</li>
+        <li class="hl">إضافة إلى الشاشة الرئيسية</li>
+        <li>تنزيلات</li>
+        <li>الإعدادات</li>
+      </ul>
+    </div>
+    <p class="tip">ده رسم توضيحي للقائمة مش صورة من متصفحك، فمكان البند ممكن يختلف شوية حسب إصدار كروم.</p>
+  </section>
+
+  <section id="app-update">
+    <h2><span class="num">٥</span> التطبيق نفسه بيفحص التحديثات</h2>
+    <ul class="points">
+      <li>من جوه وردي: <strong>الإعدادات ← «فحص التحديثات»</strong>.</li>
+      <li>الزرار بيقولك لو فيه نسخة أحدث، وتنزّلها من نفس الصفحة دي.</li>
+      <li>يعني <strong>مش محتاج تدخل جيت هب أبداً</strong>، لا للتحديث ولا للتنزيل.</li>
+    </ul>
+    <figure class="shot">
+      <img src="shots/gh-update.png" alt="زرار فحص التحديثات في إعدادات تطبيق وردي" loading="lazy">
+      <figcaption class="example">من الإعدادات. الصورة من نسخة أقدم، فالرقم اللي عندك هيكون أحدث.</figcaption>
+    </figure>
+  </section>
+
+  <section id="github-direct">
+    <h2><span class="num">٦</span> لو حبيت تدخل جيت هب بنفسك</h2>
+    <ul class="points">
+      <li>اللينك المختصر اللي بيوديك على أحدث نسخة على طول:</li>
+    </ul>
+    <a class="cta" href="https://github.com/MahmoudAElaty/wardy/releases/latest">أحدث نسخة على جيت هب</a>
+    <p class="mono" style="text-align:center;margin:10px 0 0">github.com/MahmoudAElaty/wardy/releases/latest</p>
+    <ul class="points" style="margin-top:14px">
+      <li>الصفحة اللي هتفتح اسمها <strong>Assets</strong>، وجواها ملف اسمه <strong>wardy-x.x.apk</strong>. دوس عليه وهينزل.</li>
+      <li><strong>متختارش</strong> «Source code (zip)» ولا «Source code (tar.gz)»، دول ملفات الكود مش التطبيق.</li>
+      <li>لو ضفت <span class="mono">/releases/latest</span> في آخر أي لينك للمستودع، هتوصلك أحدث نسخة على طول من غير ما تدور.</li>
+    </ul>
+    <figure class="shot">
+      <img src="shots/gh-releases.png" alt="صفحة الإصدار 2.4 على جيت هب وملف التطبيق تحت Assets" loading="lazy">
+      <figcaption>الملف المطلوب هو أول واحد تحت Assets. اللي بعده كود، مش التطبيق.</figcaption>
+    </figure>
+  </section>
+
+  <footer>
+    <a href="index.html">صفحة التحميل</a> · <a href="guide.html">دليل الاستخدام</a>
+  </footer>
+</main>
+</body>
+</html>
