@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح جيت هب للمبتدئين: الأقسام وإزاي ترفع ملفات</title>
+<meta name="description" content="شرح جيت هب بالعربي للمبتدئين: المستودع إيه، أقسام Code وIssues وPull requests وActions وReleases وSettings، وإزاي ترفع ملف وتعرف حدود الرفع.">
+<style>
+  :root{
+    --green-900:#06281f;
+    --green-800:#0a3a2c;
+    --green-700:#0e4b39;
+    --gold:#d9b45a;
+    --gold-soft:#e8cf94;
+    --cream:#f6f1e3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:radial-gradient(120% 90% at 50% 0%, var(--green-700) 0%, var(--green-800) 45%, var(--green-900) 100%);
+    background-attachment:fixed;
+    color:var(--cream);
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,"Geeza Pro",Arial,sans-serif;
+    line-height:1.85;
+    display:flex;
+    justify-content:center;
+    padding:24px 18px 44px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{width:100%;max-width:680px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .back{
+    color:var(--gold-soft);text-decoration:none;font-size:15px;
+    border:1px solid rgba(217,180,90,.35);border-radius:10px;padding:7px 14px;
+  }
+  .brand{color:var(--gold);font-weight:700;font-size:18px;letter-spacing:1px}
+  h1{
+    font-size:clamp(30px,9vw,40px);
+    color:var(--gold);
+    margin:6px 0 10px;
+    font-weight:700;
+    text-align:center;
+  }
+  .sub{text-align:center;color:var(--gold-soft);margin:0 0 22px;font-size:16px}
+  .toc{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    margin:0 0 26px;padding:0;list-style:none;
+  }
+  .toc a{
+    display:inline-block;text-decoration:none;
+    color:var(--cream);font-size:14px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(217,180,90,.3);
+    border-radius:999px;padding:6px 14px;
+  }
+  .toc a:active{background:rgba(217,180,90,.18)}
+  section{
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(217,180,90,.26);
+    border-radius:18px;
+    padding:20px 18px;
+    margin-bottom:16px;
+  }
+  section h2{
+    font-size:20px;color:var(--gold);margin:0 0 12px;font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+  section h2 .num{
+    width:30px;height:30px;flex:0 0 30px;border-radius:50%;
+    background:rgba(217,180,90,.14);border:1px solid rgba(217,180,90,.45);
+    color:var(--gold);font-size:15px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ul.points{margin:0;padding-inline-start:22px}
+  ul.points li{margin-bottom:10px;font-size:16px}
+  ul.points li:last-child{margin-bottom:0}
+  ul.points strong{color:var(--gold-soft);font-weight:700}
+  .tip{
+    margin:14px 0 0;
+    font-size:14.5px;
+    color:rgba(246,241,227,.72);
+    border-inline-start:3px solid rgba(217,180,90,.5);
+    padding-inline-start:12px;
+  }
+  figure.shot{margin:16px 0 0;text-align:center}
+  figure.shot img{
+    width:100%;max-width:250px;border-radius:16px;display:block;margin:0 auto;
+    border:1px solid rgba(217,180,90,.3);
+    box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  figcaption{font-size:13px;color:rgba(246,241,227,.55);margin-top:8px}
+  figcaption.example{color:rgba(246,241,227,.7)}
+  .note{text-align:center;font-size:14px;color:rgba(246,241,227,.62);margin:6px 0 0}
+  footer{text-align:center;margin-top:24px;font-size:13px;color:rgba(246,241,227,.45)}
+  footer a{color:rgba(246,241,227,.6);text-decoration:none}
+  @media (max-width:420px){
+    body{padding:18px 14px 34px}
+    section{padding:18px 15px;border-radius:16px}
+    ul.points li{font-size:15px}
+  }
+  a.inline{color:var(--gold-soft);text-decoration:none;border-bottom:1px dotted rgba(217,180,90,.5)}
+  .navlinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
+  .navlinks a{
+    text-decoration:none;color:var(--cream);font-size:14px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(217,180,90,.3);
+    border-radius:999px;padding:6px 14px;
+  }
+  .navlinks a:active{background:rgba(217,180,90,.18)}
+  figure.annot{display:block;margin:16px auto 0;text-align:center}
+  .shotwrap{position:relative;display:block;max-width:250px;margin:0 auto}
+  .shotwrap img{
+    width:100%;display:block;border-radius:16px;
+    border:1px solid rgba(217,180,90,.3);
+    box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  .bdg{
+    position:absolute;transform:translate(-50%,-50%);
+    width:23px;height:23px;border-radius:50%;
+    background:#ffd76a;color:#06281f;font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.45);border:1.5px solid rgba(0,0,0,.2);
+  }
+  .warn{
+    margin:14px 0 0;font-size:14.5px;color:rgba(246,241,227,.85);
+    background:rgba(217,180,90,.1);border:1px solid rgba(217,180,90,.35);
+    border-radius:12px;padding:10px 12px;
+  }
+  .warn b{color:var(--gold-soft)}
+  .mono{
+    direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;color:var(--gold-soft);
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">→ رجوع للتحميل</a>
+    <span class="brand">وردي</span>
+  </div>
+
+  <h1>شرح جيت هب للمبتدئين: الأقسام وإزاي ترفع ملفات</h1>
+  <p class="sub">كل صورة فيها أرقام، وتحتها الشرح بالعربي. من غير ما تحفظ كلام إنجليزي.</p>
+
+  <div class="navlinks">
+    <a href="index.html">صفحة التحميل</a>
+    <a href="github.html">شرح التنزيل في دقيقة</a>
+    <a href="guide.html">دليل الاستخدام</a>
+  </div>
+
+  <ul class="toc">
+    <li><a href="#repo">المستودع</a></li>
+    <li><a href="#tabs">الأقسام</a></li>
+    <li><a href="#upload">رفع ملف</a></li>
+    <li><a href="#limits">حدود الرفع</a></li>
+    <li><a href="#release">Release</a></li>
+    <li><a href="#edit">تعديل ملف</a></li>
+    <li><a href="#mobile-app">تطبيق الموبايل</a></li>
+  </ul>
+
+  <section id="repo">
+    <h2><span class="num">١</span> المستودع (Repository) إيه؟</h2>
+    <ul class="points">
+      <li>المستودع زي <strong>فولدر للمشروع</strong> على جيت هب: جواه الملفات والفولدرات، وبس.</li>
+      <li>أهم حاجة فيه إنه <strong>بيحفظ تاريخ كل تعديل</strong>: مين عدّل، وإمتى، وإيه اللي اتغيّر. فتقدر ترجع لأي نسخة قديمة في أي وقت.</li>
+      <li>كل مستودع ليه اسم (عندنا <span class="mono">wardy</span>)، وفرع أساسي اسمه <span class="mono">main</span>.</li>
+      <li>كل تعديل بيتحفظ في <strong>كوميت (commit)</strong>، والكوميت ليه سطر وصف بيقول عمل إيه.</li>
+    </ul>
+    <figure class="annot"><div class="shotwrap">
+      <img src="shots/gb-repo.png" alt="١ الفرع الأساسي main · ٢ الملفات والفولدرات · ٣ آخر تعديل (الكوميت)" loading="lazy">
+      <span class="bdg" style="left:36.50%;top:48.47%">١</span>
+      <span class="bdg" style="left:3.41%;top:61.05%">٢</span>
+      <span class="bdg" style="left:91.97%;top:56.02%">٣</span>
+    </div><figcaption>١ الفرع الأساسي main · ٢ الملفات والفولدرات · ٣ آخر تعديل (الكوميت)</figcaption></figure>
+  </section>
+  <section id="tabs">
+    <h2><span class="num">٢</span> الأقسام واحد واحد</h2>
+    <ul class="points">
+      <li>فوق في صفحة المستودع فيه شريط: <strong>Code · Issues · Pull requests · Agents · More</strong>.</li>
+      <li>على الموبايل الأقسام الباقية مستخبية جوه <strong>More</strong>، وعلى الكمبيوتر بتظهر كلها في سطر واحد.</li>
+    </ul>
+    <figure class="annot"><div class="shotwrap">
+      <img src="shots/gb-more.png" alt="جوه More: ١ Actions · ٢ Projects · ٣ Wiki · ٤ Security and quality · ٥ Insights · ٦ Settings" loading="lazy">
+      <span class="bdg" style="left:93.19%;top:13.13%">١</span>
+      <span class="bdg" style="left:93.19%;top:16.63%">٢</span>
+      <span class="bdg" style="left:93.19%;top:20.13%">٣</span>
+      <span class="bdg" style="left:93.19%;top:23.63%">٤</span>
+      <span class="bdg" style="left:93.19%;top:27.13%">٥</span>
+      <span class="bdg" style="left:93.19%;top:30.63%">٦</span>
+    </div><figcaption>جوه More: ١ Actions · ٢ Projects · ٣ Wiki · ٤ Security and quality · ٥ Insights · ٦ Settings</figcaption></figure>
+    <ul class="points" style="margin-top:16px">
+      <li><strong>Code:</strong> الملفات والفولدرات، واسم الفرع (<span class="mono">main</span>)، وسجل الكوميتات. ده اللي بتستخدمه كل يوم.</li>
+      <li><strong>Issues:</strong> مشاكل ومهام. كل واحدة ليها رقم، وتقدر تحدد مين شغال عليها.</li>
+      <li><strong>Pull requests:</strong> تعديلات مقترحة بتراجعها قبل ما تدخل الفرع الأساسي.</li>
+      <li><strong>Actions:</strong> تشغيل تلقائي. عندنا بيبني صفحة الموقع لوحدها كل ما ترفع تعديل.</li>
+      <li><strong>Projects:</strong> لوحة مهام بترتب بيها الشغل (زي كانبان).</li>
+      <li><strong>Wiki:</strong> صفحات شرح وتوثيق جوه المستودع.</li>
+      <li><strong>Security and quality:</strong> تنبيهات ثغرات في المكتبات اللي المشروع بيستخدمها.</li>
+      <li><strong>Insights:</strong> إحصائيات: عدد الكوميتات، مين ساهم، والزيارات.</li>
+      <li><strong>Settings:</strong> إعدادات المستودع: الاسم، الصلاحيات، GitHub Pages، وحتى حذف المستودع.</li>
+      <li><strong>Releases:</strong> النسخ الجاهزة، وجواها ملفات التطبيق (Assets). دي اللي بتستخدمها في وردي.</li>
+    </ul>
+    <figure class="shot"><div class="shotwrap">
+      <img src="shots/gb-issues.png" alt="Issues: قائمة المشاكل والمهام، وفوق زرار New issue" loading="lazy">
+      
+    </div><figcaption>Issues: قائمة المشاكل والمهام، وفوق زرار New issue</figcaption></figure>
+    <figure class="shot"><div class="shotwrap">
+      <img src="shots/gb-pulls.png" alt="Pull requests: التعديلات المقترحة، وفوق زرار New pull request" loading="lazy">
+      
+    </div><figcaption>Pull requests: التعديلات المقترحة، وفوق زرار New pull request</figcaption></figure>
+    <figure class="shot"><div class="shotwrap">
+      <img src="shots/gb-actions.png" alt="Actions: كل تشغيل تلقائي بيتسجل هنا بتاريخه ونتيجته" loading="lazy">
+      
+    </div><figcaption>Actions: كل تشغيل تلقائي بيتسجل هنا بتاريخه ونتيجته</figcaption></figure>
+    <figure class="shot"><div class="shotwrap">
+      <img src="shots/gb-insights.png" alt="Insights: أرقام عن الكوميتات والمهام والمساهمين" loading="lazy">
+      
+    </div><figcaption>Insights: أرقام عن الكوميتات والمهام والمساهمين</figcaption></figure>
+    <figure class="shot"><div class="shotwrap">
+      <img src="shots/gb-settings.png" alt="Settings: إعدادات المستودع، وفيها GitHub Pages اللي بينشر الصفحة" loading="lazy">
+      
+    </div><figcaption>Settings: إعدادات المستودع، وفيها GitHub Pages اللي بينشر الصفحة</figcaption></figure>
+    <figure class="shot"><div class="shotwrap">
+      <img src="shots/gb-releases.png" alt="Releases: كل إصدار في كارت لوحده، وجواه ملفات التطبيق تحت Assets" loading="lazy">
+      
+    </div><figcaption>Releases: كل إصدار في كارت لوحده، وجواه ملفات التطبيق تحت Assets</figcaption></figure>
+  </section>
+  <section id="upload">
+    <h2><span class="num">٣</span> إزاي ترفع ملف، خطوة بخطوة</h2>
+    <ul class="points">
+      <li><strong>١.</strong> افتح المستودع، ودوس الزرار اللي جنب <strong>Code</strong>. على الموبايل شكله <strong>«...»</strong>، وعلى الكمبيوتر <strong>«+»</strong>.</li>
+      <li><strong>٢.</strong> اختار <strong>Upload file</strong> من القائمة.</li>
+      <li><strong>٣.</strong> هتفتح صفحة فيها مربع كبير مكتوب عليه «Drag files here». دوس <strong>choose your files</strong> واختار الملف من الموبايل، أو اسحب الملفات من مدير الملفات وارميها في المربع.</li>
+      <li><strong>٤.</strong> تحت، اكتب سطر وصف في <strong>«Add files via upload»</strong> (مثال: رفع صورة جديدة)، ولو عايز تفاصيل أكتر اكتبها في المربع اللي تحته.</li>
+      <li><strong>٥.</strong> دوس الزرار الأخضر <strong>Commit changes</strong>. الملف بيظهر في قائمة ملفات المستودع على طول.</li>
+    </ul>
+    <figure class="annot"><div class="shotwrap">
+      <img src="shots/gb-menu.png" alt="١ Upload file موجود في قائمة «...» اللي جنب Code" loading="lazy">
+      <span class="bdg" style="left:93.19%;top:69.37%">١</span>
+    </div><figcaption>١ Upload file موجود في قائمة «...» اللي جنب Code</figcaption></figure>
+    <figure class="annot"><div class="shotwrap">
+      <img src="shots/gb-upload.png" alt="١ مربع الملفات · ٢ سطر الوصف · ٣ الزرار الأخضر اللي بيحفظ" loading="lazy">
+      <span class="bdg" style="left:90.02%;top:21.01%">١</span>
+      <span class="bdg" style="left:90.02%;top:60.18%">٢</span>
+      <span class="bdg" style="left:51.09%;top:90.37%">٣</span>
+    </div><figcaption>١ مربع الملفات · ٢ سطر الوصف · ٣ الزرار الأخضر اللي بيحفظ</figcaption></figure>
+  </section>
+  <section id="limits">
+    <h2><span class="num">٤</span> حدود الرفع من المتصفح</h2>
+    <ul class="points">
+      <li>أقصى حجم للملف الواحد من المتصفح: <strong>25 ميجا</strong> (25 MiB بالظبط).</li>
+      <li>أقصى عدد ملفات في المرة الواحدة: <strong>100 ملف</strong>.</li>
+      <li>من سطر الأوامر تقدر ترفع ملف لحد <strong>100 ميجا</strong>.</li>
+      <li>أكبر من كده محتاج <strong>Git LFS</strong> (تخزين للملفات الكبيرة).</li>
+      <li>لو الفرع محمي (protected branch)، مش هتقدر ترفع أو تعدّل من المتصفح.</li>
+    </ul>
+    <p class="tip">عشان كده ملف وردي (حوالي 50 ميجا) أكبر من حد المتصفح، فاترفع من سطر الأوامر جوه الـRelease، مش من صفحة الرفع.</p>
+  </section>
+
+  <section id="release">
+    <h2><span class="num">٥</span> إزاي تعمل Release وترفع ملف جواه</h2>
+    <ul class="points">
+      <li>من صفحة المستودع: <strong>Releases</strong> ← <strong>Draft a new release</strong>.</li>
+      <li>اختار <strong>Tag</strong> (زي <span class="mono">v2.4</span>)، وسيب <strong>Target</strong> على <span class="mono">main</span>، واكتب عنوان ووصف.</li>
+      <li>تحت في <strong>Attach binaries</strong>: اسحب الملف أو اختار <strong>Add files</strong>. ده المكان الصح لملف التطبيق.</li>
+      <li>دوس <strong>Publish release</strong>. الملف بيظهر تحت <strong>Assets</strong> في صفحة الإصدار، ولينكه بيبقى <span class="mono">releases/download/v2.4/wardy-2.4.apk</span>.</li>
+    </ul>
+    <figure class="annot"><div class="shotwrap">
+      <img src="shots/gb-newrelease.png" alt="١ اختيار الـTag · ٢ عنوان الإصدار · ٣ مكان رفع الملفات (Attach binaries)" loading="lazy">
+      <span class="bdg" style="left:41.36%;top:24.73%">١</span>
+      <span class="bdg" style="left:93.19%;top:37.20%">٢</span>
+      <span class="bdg" style="left:93.19%;top:93.65%">٣</span>
+    </div><figcaption>١ اختيار الـTag · ٢ عنوان الإصدار · ٣ مكان رفع الملفات (Attach binaries)</figcaption></figure>
+    <figure class="annot"><div class="shotwrap">
+      <img src="shots/gb-assets.png" alt="١ ملف التطبيق · ٢ ملفات الكود اللي بتتضاف لوحدها" loading="lazy">
+      <span class="bdg" style="left:93.19%;top:32.08%">١</span>
+      <span class="bdg" style="left:93.19%;top:62.26%">٢</span>
+    </div><figcaption>١ ملف التطبيق · ٢ ملفات الكود اللي بتتضاف لوحدها</figcaption></figure>
+    <p class="warn"><b>خد بالك:</b> «Source code (zip)» و«Source code (tar.gz)» بيتضافوا لوحدهم في كل إصدار، وجواهم كود المشروع مش التطبيق. اللي بيتنزّل ويتثبّت هو ملف <span class="mono">.apk</span> بس.</p>
+  </section>
+
+  <section id="edit">
+    <h2><span class="num">٦</span> تعديل ملف موجود من المتصفح</h2>
+    <ul class="points">
+      <li>افتح الملف من قائمة الملفات (مثلاً <span class="mono">version.json</span>).</li>
+      <li>دوس أيقونة <strong>القلم</strong> (Edit file) فوق على اليمين.</li>
+      <li>عدّل النص، وانزل تحت، اكتب سطر وصف، ودوس <strong>Commit changes</strong>.</li>
+      <li>التعديل بيتحفظ ككوميت جديد، وتاريخ الملف بيتحدّث.</li>
+    </ul>
+    <figure class="annot"><div class="shotwrap">
+      <img src="shots/gb-edit.png" alt="١ القلم بيفتح المحرر · ٢ الزرار الأخضر بيحفظ التعديل" loading="lazy">
+      <span class="bdg" style="left:3.41%;top:25.71%">١</span>
+      <span class="bdg" style="left:64.48%;top:18.82%">٢</span>
+    </div><figcaption>١ القلم بيفتح المحرر · ٢ الزرار الأخضر بيحفظ التعديل</figcaption></figure>
+  </section>
+  <section id="mobile-app">
+    <h2><span class="num">٧</span> تطبيق جيت هاب على الموبايل</h2>
+    <ul class="points">
+      <li>فيه تطبيق رسمي لجيت هاب على أندرويد، وفيه نفس الأقسام تقريبًا وبنفس الأسماء: <strong>Code · Issues · Pull requests · Actions · Releases</strong>.</li>
+      <li>الرفع فيه من زرار <strong>+</strong> ← <strong>Upload files</strong>، وبيختار الملفات من الموبايل.</li>
+      <li>وتقدر تعمل Release منه من تبويب <strong>Releases</strong> بنفس الخطوات.</li>
+      <li>الأسماء هي هي، بس أماكن الزراير ممكن تختلف شوية حسب إصدار التطبيق.</li>
+    </ul>
+    <p class="tip">الصور اللي فوق كلها من متصفح الموبايل، مش من تطبيق جيت هاب.</p>
+  </section>
+
+  <section id="optional">
+    <h2><span class="num">٨</span> وكمان: ده كله اختياري</h2>
+    <ul class="points">
+      <li>لو عايز تنزّل وردي أو تحدّثه بس، مش محتاج جيت هب خالص: صفحة <a class="inline" href="index.html">التحميل</a> بتوصلك بأحدث نسخة، والتطبيق بيقولك لو فيه تحديث من <strong>الإعدادات ← فحص التحديثات</strong>.</li>
+      <li>وشرح التنزيل خطوة بخطوة موجود في <a class="inline" href="github.html">شرح جيت هب في دقيقة</a>.</li>
+      <li>وشرح كل قسم جوه التطبيق في <a class="inline" href="guide.html">دليل الاستخدام</a>.</li>
+    </ul>
+  </section>
+  <footer>
+    <a href="index.html">صفحة التحميل</a> · <a href="github.html">شرح التنزيل</a> · <a href="guide.html">دليل الاستخدام</a>
+  </footer>
+</main>
+</body>
+</html>
