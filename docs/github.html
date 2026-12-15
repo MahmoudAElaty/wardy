@@ -100,8 +100,9 @@
     ul.points li{font-size:15px}
   }
   a.inline{color:var(--gold-soft);text-decoration:none;border-bottom:1px dotted rgba(217,180,90,.5)}
-  figure.annot{position:relative;display:block;max-width:250px;margin:16px auto 0}
-  figure.annot img{
+  figure.annot{display:block;margin:16px auto 0;text-align:center}
+  .shotwrap{position:relative;display:block;max-width:250px;margin:0 auto}
+  .shotwrap img{
     width:100%;display:block;border-radius:16px;
     border:1px solid rgba(217,180,90,.3);
     box-shadow:0 10px 24px rgba(0,0,0,.35);
@@ -179,9 +180,11 @@
       <li>تحت الزرار بيظهرلك <strong>اسم الملف وحجمه والإصدار</strong> (مثال: wardy-2.4.apk · الإصدار 2.4 · 50.6 MB)، فتتأكد بنفسك إنك بتنزّل أحدث نسخة.</li>
     </ul>
     <figure class="annot">
-      <img src="shots/gh-download.png" alt="صفحة وردي العربية مع تحديد زرار نزّل وردي" loading="lazy">
-      <span class="ring" aria-hidden="true"></span>
-      <span class="badge" aria-hidden="true">١</span>
+      <div class="shotwrap">
+        <img src="shots/gh-download.png" alt="صفحة وردي العربية مع تحديد زرار نزّل وردي" loading="lazy">
+        <span class="ring" aria-hidden="true"></span>
+        <span class="badge" aria-hidden="true">١</span>
+      </div>
       <figcaption>الزرار الكبير هو المطلوب. دوس عليه وبس.</figcaption>
     </figure>
   </section>
