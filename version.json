@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "2.4",
-  "url": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.4/wardy-2.4.apk",
-  "apk": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.4/wardy-2.4.apk",
-  "size": 50641054,
-  "notes": "تصليح قص نتايج البحث + تطبيع الحروف العثمانية في البحث."
+  "versionCode": 17,
+  "versionName": "2.6",
+  "url": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.6/wardy-2.6.apk",
+  "apk": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.6/wardy-2.6.apk",
+  "size": 50661540,
+  "notes": "إضافة وتعديل وحذف أذكار السبحة الإلكترونية."
 }
