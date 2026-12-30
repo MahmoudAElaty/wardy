@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "2.6",
-  "url": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.6/wardy-2.6.apk",
-  "apk": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.6/wardy-2.6.apk",
+  "versionCode": 18,
+  "versionName": "2.7",
+  "url": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.7/wardy-2.7.apk",
+  "apk": "https://github.com/MahmoudAElaty/wardy/releases/download/v2.7/wardy-2.7.apk",
   "size": 50661540,
-  "notes": "إضافة وتعديل وحذف أذكار السبحة الإلكترونية."
+  "notes": "إزالة إطار المصحف، عدّاد بجوار كل ذكر، والذكر يختفي بعد اكتمال عداده، وتعديل عدد كل ذكر مع الرجوع لعدد السنة."
 }
